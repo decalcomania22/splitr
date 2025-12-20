@@ -1,6 +1,8 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ConvexClientProvider } from "@/components/convex-client-provider";
+import { ClerkProvider } from "@clerk/nextjs";
+import Header from "@/components/header";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,14 +18,10 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/logos/split.png" sizes="any" />
       </head>
       <body className={`${inter.className}`}>
-        <ClerkProvider
-          publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
-        >
+        <ClerkProvider>
           <ConvexClientProvider>
             <Header />
             <main className="min-h-screen">
-              
-
               {children}
             </main>
           </ConvexClientProvider>
